@@ -7021,7 +7021,7 @@ var ROUTE_STAGES=[
  {name:'গ্রামের বাড়ি ও চায়ের দোকান',frames:'০০১–০০৯',type:'village',width:18,lanes:4,grade:'সমতল',landmarks:['ফিরোজা টিনের বাড়ির ফটক','বাঁশঝাড়ের গলি','ইটের পথ','পুকুরের বাঁক','স্কুলের দেয়াল','বটতলার মোড়','বাঁয়ের গলি','চায়ের দোকান','পাকা রাস্তায় মেশা']},
  {name:'ধানক্ষেত ও খাল',frames:'০১০–০১৮',type:'farm',width:18,lanes:4,grade:'সমতল',landmarks:['গ্রামের শাখা ও ধানক্ষেত','গরুর গাড়ি','পুকুরের বাঁক','সরিষা ক্ষেত','খালের কালভার্ট ও নৌকা','তালগাছের সারি','বটতলার মন্দির','হাটবাজারের দোকান','বাজারের প্রবেশদ্বার']},
  {name:'বাজার ও রিকশাস্ট্যান্ড',frames:'০১৯–০২৭',type:'market',width:22,lanes:6,grade:'সমতল',landmarks:['সবজির দোকান','রঙিন রিকশাস্ট্যান্ড','T-মোড়','রাস্তার কোণ','চৌরাস্তা','দোকানের ছাউনি','বাস বে','পণ্যবাহী ট্রাক','চওড়া বেরোনোর পথ']},
- {name:'বাজার থেকে বের হওয়ার পথ',frames:'০২৮–০৩৬',type:'bazaarExit',width:20,lanes:4,grade:'সমতল',landmarks:['শেষ ছাউনি','রিকশা বেরোনোর জায়গা','দোকানের রাস্তা','স্কুল ক্রসিং','রাস্তার ভাগ','বাসের বাঁক','গ্যারেজ গলি','ট্রাফিক সিগন্যাল','রেললাইনের দিকে']},
+ {name:'বাজার থেকে বের হওয়ার পথ',frames:'০২৮–০৩৬',type:'bazaarExit',width:20,lanes:4,grade:'সমতল',landmarks:['শেষ দোকানের ছাউনি','রিকশা ও CNG স্ট্যান্ড','দোকানের রাস্তা','স্কুল ক্রসিং','রাস্তার ভাগ','বাসের বাঁক ও বাস বে','মোটর গ্যারেজ','ট্রাফিক সিগন্যাল','রেলগেট']},
  {name:'রেলক্রসিং ও বাইপাস',frames:'০৩৭–০৪৫',type:'railBypass',width:22,lanes:6,grade:'হালকা ওঠা',landmarks:['রেলক্রসিং','তোলা ব্যারিয়ার','স্টেশন রোড','গ্যারেজ','পেট্রল পাম্প','স্লিপ রোড','গোলচত্বর','মহাসড়কে মেশা','ভাগ করা মহাসড়ক']},
  {name:'মহাসড়কে প্রবেশ',frames:'০৪৬–০৫৪',type:'highwayEntry',width:24,lanes:6,grade:'হালকা ওঠা',landmarks:['মেশার তীরচিহ্ন','গতি তোলার লেন','পাশ কাটানো বাস','ব্যারিয়ার শুরু','হালকা বাঁ বাঁক','ওপরের সাইনবোর্ড','বেরোনোর ভাগ','বড় বাঁক','তালগাছের সারি']},
  {name:'দীর্ঘ মহাসড়ক',frames:'০৫৫–০৬৩',type:'highway',width:24,lanes:6,grade:'সমতল',landmarks:['বাসস্টপ','লম্বা সোজা রাস্তা','মাঝখানে তালগাছ','ট্রাক থামার জায়গা','ডানদিকে বড় বাঁক','বাঁদিকে বড় বাঁক','ধানকল','ওপরের গ্যান্ট্রি','টোলের দিকে']},
@@ -7099,7 +7099,7 @@ var SETTLEMENTS=[
 (function extendSettlements(){
   /* one service hub in each later stage: hire stand, NPC, sign and,
      where marked, a garage. Names follow the 22-stage route. */
-  var names=['ধানক্ষেত হাট','বাজার মোড়','রেলক্রসিং বাইপাস','মহাসড়ক প্রবেশ',
+  var names=['ধানক্ষেত হাট','বাজার মোড়','মোটর গ্যারেজ','মহাসড়ক প্রবেশ',
     'দীর্ঘ মহাসড়ক সার্ভিস','টোলপ্লাজা','নদীর সেতু ঘাট','হাওরপাড়া','পাহাড়ের পাদদেশ',
     'পাহাড়ি মোড়','চা-বাগান গেট','শহর প্রবেশ','বাস টার্মিনাল','ফ্লাইওভার মোড়',
     'পুরান ঢাকা','নদীবন্দর','সমুদ্রবন্দর','উপকূলীয় মোড়','সমুদ্রসৈকত','মেলা গেট'];
@@ -7111,9 +7111,13 @@ var SETTLEMENTS=[
        stands, garages and NPCs serve the whole 550 km */
     var hubS=(i+1)*STAGE_LEN+STAGE_LEN/2;
     if(i===0)hubS=45750; /* Stage 02 frame 017 হাটবাজার (canal stays clear) */
-    SETTLEMENTS.push({s:hubS,name:names[i],side:i%2?1:-1,kind:kinds[i]});
-    SETTLEMENTS.push({s:(i+1)*STAGE_LEN+STAGE_LEN/2+12500,
-      name:i===0?'বাজার প্রবেশ মোড়':names[i]+' মোড়',side:i%2?-1:1,kind:i%2?'market':'garage'});
+    if(i===2)hubS=92750; /* Stage 04 frame 034 মোটর গ্যারেজ */
+    SETTLEMENTS.push({s:hubS,name:names[i],side:i===2?1:(i%2?1:-1),kind:kinds[i]});
+    var hub2S=(i+1)*STAGE_LEN+STAGE_LEN/2+12500;
+    if(i===2)hub2S=90000; /* Stage 04 frame 033 বাস বে (boundary stays clear) */
+    SETTLEMENTS.push({s:hub2S,
+      name:i===0?'বাজার প্রবেশ মোড়':i===2?'বাস বে মোড়':names[i]+' মোড়',
+      side:i%2?-1:1,kind:i===2?'market':(i%2?'market':'garage')});
   }
   SETTLEMENTS.push({s:547000,name:'মেলা ফিনিশিং পয়েন্ট',side:1,kind:'end'});
   SETTLEMENTS.push({s:566000,name:'মেলার পরের রাস্তা',side:-1,kind:'garage'});
@@ -10070,7 +10074,10 @@ window.__npcExtra=[];
     var npcBase=baseBeside(st.s-12,-st.side,15.2);
     window.__npcExtra.push({x:npcBase.x,z:npcBase.z,
       axis:Math.abs(Math.sin(npcBase.heading))>0.6?'x':'z',
-      line:st.s===45750?npcLines[1]:st.s===50000?'বাজারের গেট পেরিয়ে রিকশাস্ট্যান্ডের দিকে যাও!':npcLines[idx%npcLines.length]});
+      line:st.s===45750?npcLines[1]:st.s===50000?'বাজারের গেট পেরিয়ে রিকশাস্ট্যান্ডের দিকে যাও!':
+        st.s===90000?'বাস বে-তে বাস থামে — লেন ফাঁকা রেখে পাশ কাটাও!':
+        st.s===92750?'মোটর গ্যারেজে মেরামত আর হাওয়া — সামনে সিগন্যাল, তারপর রেলগেট!':
+        npcLines[idx%npcLines.length]});
     if(st.kind==='garage'){
       var gp=baseBeside(st.s,st.side,13.6);
       window.__garagePointsExtra.push({x:gp.x,z:gp.z,name:st.name+' গ্যারেজ'});
@@ -11150,6 +11157,451 @@ window.__npcExtra=[];
       stageSign(group,73202,1,'চওড়া বেরোনোর পথ','#b3261e','#ffffff',7.2);
     }
   }
+  /* Stage 04 quality gate (frames 028-036, বাজার থেকে রেলগেট):
+     one recognisable landmark per frame, 2.75 km apart across the
+     stage's real 75-100 km stretch. Shop rows thin out after frame
+     030; a bus bay (033) and motor garage (034) take their place.
+     The 20 m / 4-lane road stays clear: shops, stands, school,
+     fork island, bus, garage, signal corners and the rail-gate hut
+     all sit behind the edge in yards or bays, never in a lane.
+     028 last shop awnings · 029 rickshaw/CNG stands ·
+     030 shop street · 031 school crossing · 032 road fork ·
+     033 bus bend + bus bay · 034 motor garage ·
+     035 traffic signal · 036 rail gate (dynamic train/barriers). */
+  var STAGE04_POINTS=[
+    {s:76250,frame:'০২৮',label:'শেষ দোকানের ছাউনি'},
+    {s:79000,frame:'০২৯',label:'রিকশা ও CNG স্ট্যান্ড'},
+    {s:81750,frame:'০৩০',label:'দোকানের রাস্তা'},
+    {s:84500,frame:'০৩১',label:'স্কুল ক্রসিং'},
+    {s:87250,frame:'০৩২',label:'রাস্তার ভাগ'},
+    {s:90000,frame:'০৩৩',label:'বাসের বাঁক ও বাস বে'},
+    {s:92750,frame:'০৩৪',label:'মোটর গ্যারেজ'},
+    {s:95500,frame:'০৩৫',label:'ট্রাফিক সিগন্যাল'},
+    {s:98250,frame:'০৩৬',label:'রেলগেট'}
+  ];
+  window.__stage04Points=STAGE04_POINTS;
+  function nearStage04Point(s,within){
+    for(var i=0;i<STAGE04_POINTS.length;i++)
+      if(Math.abs(s-STAGE04_POINTS[i].s)<within)return true;
+    return false;
+  }
+  function stage04Landmarks(b,bf,bulbs,group,s0,s1){
+    function at(s){return s>=s0&&s<s1;}
+    var w=20;
+    function baySlab(s,side,len,depth){
+      var base=baseBeside(s,side,w/2+depth/2-0.4);
+      partBox(bf,base,len,0.07,depth,0xb9b3a4,0,0.04,0);
+      partBox(bf,base,len,0.09,0.5,0xf5f5f5,0,0.05,depth/2-0.4);
+      return base;
+    }
+    function sideLane(s,side){
+      var base=baseBeside(s,side,w/2+14);
+      partBox(bf,base,14.5,0.07,30,0x454a51,0,0.045,0);
+      partBox(bf,base,0.5,0.09,30,0xf5f5f5,-6.9,0.055,0);
+      partBox(bf,base,0.5,0.09,30,0xf5f5f5,6.9,0.055,0);
+      for(var dz=-12;dz<=12;dz+=6)partBox(bf,base,0.4,0.09,2.6,0xffd94d,0,0.06,dz);
+    }
+    function crates(s,side,offset,cols){
+      var base=baseBeside(s,side,offset);
+      cols.forEach(function(cc,i){
+        partChamfer(b,base,1.15,0.55,1.15,0xa9743f,(i%3-1)*1.3,0.3+Math.floor(i/3)*0.58,(i%2)*0.5-0.25);
+        partSculpted(b,base,0.42,cc,(i%3-1)*1.3,0.78+Math.floor(i/3)*0.58,(i%2)*0.5-0.25,1.15,0.72,1.15);
+      });
+      colliders.push({x:base.x,z:base.z,r:1.5});
+    }
+    function personAt(s,side,offset,shirt,pants,scale,bagC){
+      var base=baseBeside(s,side,offset);scale=scale||1;
+      [-0.17,0.17].forEach(function(px){
+        partCyl(b,base,0.11*scale,0.85*scale,pants,px*scale,0.43*scale,0);
+        partBox(b,base,0.2*scale,0.1*scale,0.34*scale,0x2b2f36,px*scale,0.05*scale,0.06*scale);
+      });
+      partChamfer(b,base,0.62*scale,0.78*scale,0.4*scale,shirt,0,1.24*scale,0);
+      [-1,1].forEach(function(sd){
+        partCyl(b,base,0.09*scale,0.72*scale,shirt,sd*0.42*scale,1.22*scale,0.04*scale,0,sd*0.22);
+        partSph(b,base,0.1*scale,0xc97e4e,sd*0.5*scale,0.86*scale,0.08*scale);
+      });
+      partSph(b,base,0.27*scale,0xc97e4e,0,1.86*scale,0,0.94,1.06,0.98);
+      partSph(b,base,0.28*scale,0x241a12,0,1.98*scale,-0.05*scale,0.98,0.72,0.98);
+      if(bagC)partChamfer(b,base,0.48*scale,0.62*scale,0.24*scale,bagC,0,1.28*scale,-0.34*scale);
+      colliders.push({x:base.x,z:base.z,r:0.42*scale});
+      return base;
+    }
+    function shopRow(s,side,labels,cols){
+      baySlab(s,side,62,7);
+      [-19,0,19].forEach(function(ds,i){
+        mergedStall(b,group,baseBeside(s+ds,side,w/2+7.4),cols[i%cols.length],labels[i%labels.length]);
+        fruitPileAt(b,s+ds,side,w/2+3.3,[0xffb020,0x3cb96a,0xff5a4e][i%3]);
+      });
+      buildingBlock(b,group,baseBeside(s-10,side,w/2+15.5),12,8.5,8,0xf7e3a1,null);
+      buildingBlock(b,group,baseBeside(s+12,side,w/2+15.5),12,10,8,0xd6ecf7,labels[0]);
+      umbrellaAt(b,s+28,side,w/2+4.4,cols[1%cols.length]);
+      crates(s-30,side,w/2+5.4,[0xffb020,0x3cb96a,0xff8ab0]);
+    }
+    function pondAt(s,side,offset,r){
+      var pond=baseBeside(s,side,offset);
+      bf.cyl(r+1.3,0.07,0xe3cf9a,pond.x,0.035,pond.z);
+      bf.cyl(r,0.09,0x2fa8d8,pond.x,0.055,pond.z);
+      bf.cyl(r*0.58,0.1,0x7fd8f2,pond.x-r*0.2,0.062,pond.z+r*0.15);
+      [[-0.32,-0.2],[0.36,0.26],[0.05,-0.44]].forEach(function(off){
+        bf.cyl(0.95,0.11,0x2e9e57,pond.x+off[0]*r,0.11,pond.z+off[1]*r);
+        b.sculpted(0.22,0xff8ab0,pond.x+off[0]*r+0.35,0.22,pond.z+off[1]*r,1,0.82,1);
+      });
+      for(var rd=0;rd<24;rd++){
+        var ra=rd/24*Math.PI*2;
+        b.grassTuft(pond.x+Math.cos(ra)*(r+0.7),pond.z+Math.sin(ra)*(r+0.7),1.25,rd+307);
+      }
+      colliders.push({x:pond.x,z:pond.z,r:r+0.4});
+      return pond;
+    }
+    function delineators(sFrom,sTo,side){
+      for(var ds=sFrom;ds<=sTo;ds+=15){
+        var post=baseBeside(ds,side,w/2+1.45);
+        partCyl(b,post,0.13,1.15,0xffffff,0,0.58,0);
+        partCyl(b,post,0.145,0.36,0xd63a2f,0,0.94,0);
+        colliders.push({x:post.x,z:post.z,r:0.35});
+      }
+    }
+    function approachBase(s,side,offset,westbound){
+      var bb=baseBeside(s,side,offset),rp=routePointAt(ROUTE_MAIN,s);
+      return {x:bb.x,z:bb.z,rot:rp.heading+(westbound?0:Math.PI),heading:rp.heading};
+    }
+    function warningTriangle(s,side){
+      var base=approachBase(s,side,w/2+2.6,false);
+      partCyl(b,base,0.07,2.25,0x37505c,0,1.12,0);
+      partBox(b,base,1.55,0.2,0.1,0xd63a2f,0,2.18,0);
+      partBox(b,base,1.72,0.2,0.1,0xd63a2f,-0.39,2.86,0,0,1.05);
+      partBox(b,base,1.72,0.2,0.1,0xd63a2f,0.39,2.86,0,0,-1.05);
+      partBox(b,base,1.08,0.98,0.07,0xffffff,0,2.62,-0.04);
+      partSph(b,base,0.14,0x2b2f36,0,3.02,0.06);
+      partCyl(b,base,0.09,0.52,0x2b2f36,0,2.68,0.06);
+      partCyl(b,base,0.07,0.5,0x2b2f36,-0.14,2.28,0.06,0,0.42);
+      partCyl(b,base,0.07,0.5,0x2b2f36,0.15,2.28,0.06,0,-0.3);
+      colliders.push({x:base.x,z:base.z,r:0.35});
+    }
+    function chevronSign(s,side,westbound){
+      var base=approachBase(s,side,w/2+2.7,westbound);
+      partCyl(b,base,0.08,2.5,0x37505c,-1.15,1.25,0);
+      partCyl(b,base,0.08,2.5,0x37505c,1.15,1.25,0);
+      partChamfer(b,base,3.4,1.15,0.16,0xffb020,0,2.95,0);
+      [-0.95,0,0.95].forEach(function(px){
+        partBox(b,base,0.72,0.2,0.1,0x2b2f36,px-0.14,3.16,0.12,0,-0.72);
+        partBox(b,base,0.72,0.2,0.1,0x2b2f36,px-0.14,2.74,0.12,0,0.72);
+      });
+      colliders.push({x:base.x,z:base.z,r:0.4});
+    }
+    function stopLine(s){
+      var base=roadBase(s);
+      partBox(bf,base,w-2.2,0.055,0.6,0xf5f5f5,0,0.078,0);
+    }
+    if(at(76250)){ /* 028 last shop awnings, pond + palms opposite */
+      shopRow(76250,1,['ফলের দোকান','মিষ্টির দোকান','মুদি দোকান'],[0xd63a2f,0xf06400,0x2470c9]);
+      personAt(76234,1,w/2+4.9,0x2470c9,0x37505c,0.96,null);
+      personAt(76268,1,w/2+5.1,0xf49ac1,0x7b2d8b,0.92,0xd63a2f);
+      cngAt(b,76292,1,w/2+3.5,1);
+      pondAt(76258,-1,w/2+17,10.5);
+      delineators(76208,76308,-1);
+      [-34,36].forEach(function(ds){
+        var palm=baseBeside(76250+ds,-1,w/2+9);mergedTree(b,palm.x,palm.z,1.18,true,rng);
+      });
+      var shade=baseBeside(76218,1,w/2+11);mergedTree(b,shade.x,shade.z,1.35,false,rng);
+      stageSign(group,76202,1,'বাজার শেষ · দোকানের ছাউনি','#b3261e','#ffd94d',7.6);
+    }
+    if(at(79000)){ /* 029 rickshaw stand + CNG stand in facing bays */
+      baySlab(79000,1,64,7.5);
+      [0xd63a2f,0x2470c9,0x1d9e57,0xf06400].forEach(function(cc,i){
+        rickshawAt(b,78976+i*15,1,w/2+3.7,1,cc);
+      });
+      var rSign=baseBeside(79000,1,w/2+8.8);
+      partCyl(b,rSign,0.1,3.6,0x37505c,-3.6,1.8,0);
+      partCyl(b,rSign,0.1,3.6,0x37505c,3.6,1.8,0);
+      signAt(group,rSign,8.8,1.25,'রিকশাস্ট্যান্ড','#b3261e','#ffd94d',0,3.5,0);
+      mergedTeaStall(b,group,baseBeside(78972,-1,w/2+7.6));
+      mergedStall(b,group,baseBeside(79030,-1,w/2+7.6),0x1d9e57,'সবজি বাজার');
+      buildingBlock(b,group,baseBeside(79000,1,w/2+16.5),12,9,8,0xffe0b3,'বাজার মোড়');
+      baySlab(79002,-1,52,7);
+      [-16,0,16].forEach(function(ds){cngAt(b,79002+ds,-1,w/2+3.5,-1);});
+      var cSign=baseBeside(79002,-1,w/2+8.6);
+      partCyl(b,cSign,0.1,3.4,0x37505c,-3.2,1.7,0);
+      partCyl(b,cSign,0.1,3.4,0x37505c,3.2,1.7,0);
+      signAt(group,cSign,7.6,1.15,'CNG স্ট্যান্ড','#0d6e4f','#ffd94d',0,3.3,0);
+      fieldPlot(b,bf,79010,-1,w/2+24,110,20,0x63b34a,0x4e9a38,true,false);
+      [-42,44].forEach(function(ds){
+        var palm=baseBeside(79000+ds,-1,w/2+13);mergedTree(b,palm.x,palm.z,1.12,true,rng);
+      });
+      stageSign(group,78952,1,'রিকশা ও CNG স্ট্যান্ড','#0d6e4f','#ffd94d',7.4);
+    }
+    if(at(81750)){ /* 030 shop street, both sides set back */
+      shopRow(81750,1,['মিষ্টির দোকান','কাঁচাবাজার','ফলের দোকান'],[0x2470c9,0xd63a2f,0xf06400]);
+      shopRow(81750,-1,['মুদি দোকান','সবজি বাজার','মাছের দোকান'],[0x1d9e57,0x7b4bc4,0x2470c9]);
+      personAt(81728,1,w/2+5.0,0xffffff,0x37505c,0.95,0x2470c9);
+      personAt(81772,-1,w/2+5.0,0xf06400,0x2b2f36,0.94,null);
+      personAt(81758,1,w/2+5.3,0x1d9e57,0x6b4423,0.9,0xffb020);
+      rickshawAt(b,81796,1,w/2+3.6,1,0x7b4bc4);
+      cngAt(b,81706,-1,w/2+3.5,-1);
+      [-40,42].forEach(function(ds){
+        [1,-1].forEach(function(sd){
+          var tree=baseBeside(81750+ds,sd,w/2+11);mergedTree(b,tree.x,tree.z,1.3,false,rng);
+        });
+      });
+      stageSign(group,81702,-1,'দোকানের রাস্তা','#14508c','#ffffff',6.4);
+    }
+    if(at(84500)){ /* 031 school gate, warning sign, zebra crossing */
+      zebraCrossing(bf,84500);stopLine(84484);stopLine(84516);
+      speedBreakerMerged(b,84472);
+      warningTriangle(84458,1);warningTriangle(84542,-1);
+      var wall=baseBeside(84500,1,w/2+7.6);
+      partBox(bf,wall,38,0.08,5.5,0xc2a06b,0,0.04,1.2);
+      [-11.5,11.5].forEach(function(px){
+        partChamfer(b,wall,13,2.4,0.5,0xf7e3c8,px,1.2,0);
+        partChamfer(b,wall,13.3,0.4,0.72,0xb3261e,px,2.55,0);
+        partChamfer(b,wall,13.3,0.48,0.72,0x0d6e4f,px,0.26,0);
+        partBox(b,wall,6.2,1.55,0.14,0x7fc8e8,px,1.32,0.34);
+        partSph(b,wall,0.42,0xffd94d,px-1.8,1.72,0.46);
+        partBox(b,wall,3.0,0.48,0.14,0x3da35d,px+0.7,0.82,0.46);
+      });
+      [-2.4,2.4].forEach(function(px){
+        partChamfer(b,wall,0.65,3.5,0.65,0xf4efe2,px,1.75,0.3);
+        partSph(b,wall,0.38,0x0d6e4f,px,3.78,0.3);
+      });
+      partBox(b,wall,1.85,2.6,0.1,0x1d6e4f,-1.35,1.35,1.05,0.8);
+      partBox(b,wall,1.85,2.6,0.1,0x1d6e4f,1.35,1.35,1.05,-0.8);
+      signAt(group,wall,10.5,1.25,'প্রাথমিক বিদ্যালয়','#0d6e4f','#ffffff',0,3.55,0.55);
+      colliders.push({x:wall.x,z:wall.z,r:5.2});
+      var sch=baseBeside(84500,1,w/2+18);
+      partChamfer(b,sch,20,6.2,10,0xfdf3d8,0,3.1,0);
+      partChamfer(b,sch,20.6,0.6,10.6,0x9a7a5c,0,0.3,0);
+      partHip(b,sch,21.6,3.0,11.6,0xb34a32,0,6.3,0);
+      partChamfer(b,sch,20.5,0.5,10.5,0x0d6e4f,0,6.3,0);
+      signAt(group,sch,11.5,1.5,'মধ্যপাড়া প্রাথমিক বিদ্যালয়','#0d6e4f','#ffffff',0,5.0,5.15);
+      partArch(b,sch,2.3,3.3,0.18,0xf4efe2,0,1.65,5.06);
+      partArch(b,sch,1.95,3.05,0.2,0x6b4423,0,1.52,5.1);
+      [-7,-3.8,3.8,7].forEach(function(px){
+        partArch(b,sch,2.2,2.0,0.15,0xf4efe2,px,3.15,5.06);
+        partArch(b,sch,1.9,1.72,0.17,0xbfe9f7,px,3.15,5.09);
+        partBox(b,sch,0.1,1.62,0.19,0xf4efe2,px,3.1,5.11);
+      });
+      colliders.push({x:sch.x,z:sch.z,hw:10.6,hd:6.2});
+      var flagP=baseBeside(84476,1,w/2+11);
+      b.cyl(0.08,8.8,0xd9dee3,flagP.x,4.4,flagP.z);
+      b.box(0.06,1.15,2.05,0x1d6e4f,flagP.x,8.05,flagP.z,flagP.heading);
+      b.sph(0.37,0xd63a2f,flagP.x,8.05,flagP.z);
+      colliders.push({x:flagP.x,z:flagP.z,r:0.4});
+      /* pupils wait at the zebra ends, clear of the lanes */
+      personAt(84494,1,w/2+2.4,0xffffff,0x1c2f4a,0.72,0xd63a2f);
+      personAt(84506,1,w/2+2.7,0xffffff,0x1c2f4a,0.7,0x2470c9);
+      personAt(84496,-1,w/2+2.5,0xffffff,0x1c2f4a,0.71,0x1d9e57);
+      personAt(84508,-1,w/2+2.8,0xffffff,0x1c2f4a,0.69,0xf06400);
+      var guard=personAt(84514,1,w/2+3.4,0xffb020,0x37505c,0.98,null);
+      partCyl(b,guard,0.045,1.15,0x6b4423,0.62,1.15,0.25);
+      partCyl(b,guard,0.44,0.09,0xd63a2f,0.62,1.92,0.25,0,0,Math.PI/2);
+      partCyl(b,guard,0.31,0.11,0xffffff,0.62,1.92,0.25,0,0,Math.PI/2);
+      mergedTeaStall(b,group,baseBeside(84472,-1,w/2+7.6));
+      mergedStall(b,group,baseBeside(84530,-1,w/2+7.6),0xf06400,'বইয়ের দোকান');
+      [-38,40].forEach(function(ds){
+        var tree=baseBeside(84500+ds,-1,w/2+11);mergedTree(b,tree.x,tree.z,1.32,false,rng);
+      });
+      stageSign(group,84448,-1,'স্কুল ক্রসিং · আস্তে চালাও','#b3261e','#ffffff',7.8);
+    }
+    if(at(87250)){ /* 032 fork: main road + village branch, shrub island */
+      for(var fi=0;fi<5;fi++){
+        var fs=87242+fi*17,foff=w/2+7+fi*7.2;
+        var fork=baseBeside(fs,-1,foff,true);
+        partBox(bf,fork,21,0.07,13.5,0x454a51,0,0.045,0,-0.42);
+        partBox(bf,fork,21,0.09,0.45,0xf5f5f5,0,0.055,6.35,-0.42);
+        partBox(bf,fork,21,0.09,0.45,0xf5f5f5,0,0.055,-6.35,-0.42);
+        partBox(bf,fork,3.2,0.09,0.42,0xffd94d,0,0.06,0,-0.42);
+      }
+      /* triangular island between the branches, behind the edge */
+      [[87266,15.5,26],[87288,18.5,34],[87312,22,38]].forEach(function(seg,i){
+        var isl=baseBeside(seg[0],-1,seg[1],true);
+        partChamfer(bf,isl,seg[2],0.32,7.5-i*1.1,0xd9d2c4,0,0.16,0,-0.3);
+        partChamfer(bf,isl,seg[2]-3,0.4,5.8-i*0.9,0x3da35d,0,0.34,0,-0.3);
+      });
+      for(var ks=87258;ks<=87318;ks+=10){
+        var kerb=baseBeside(ks,-1,w/2+2.3+Math.max(0,ks-87258)*0.16,true);
+        partChamfer(b,kerb,4.6,0.42,0.65,((ks/10)|0)%2?0xd63a2f:0xffffff,0,0.24,0,-0.16);
+      }
+      [[87272,16.5],[87294,19.5],[87316,23]].forEach(function(pt,i){
+        var shrub=baseBeside(pt[0],-1,pt[1]);
+        b.leafCluster(shrub.x,1.05,shrub.z,1.35,i+41,30);
+        b.sculpted(0.3,0xff5a8a,shrub.x+0.7,1.35,shrub.z+0.4,1,0.8,1);
+        b.sculpted(0.26,0xffd94d,shrub.x-0.6,1.28,shrub.z-0.3,1,0.8,1);
+        colliders.push({x:shrub.x,z:shrub.z,r:1.6});
+      });
+      var forkSign=approachBase(87278,-1,w/2+6.4,false);
+      partCyl(b,forkSign,0.09,3.1,0x37505c,-3.4,1.55,0);
+      partCyl(b,forkSign,0.09,3.1,0x37505c,3.4,1.55,0);
+      signAt(group,forkSign,7.6,1.35,'← গ্রামের পথ · রেলগেট →','#0d6e4f','#ffffff',0,3.35,0);
+      chevronSign(87230,-1,false);chevronSign(87302,1,true);
+      mergedTeaStall(b,group,baseBeside(87222,1,w/2+7.6));
+      buildingBlock(b,group,baseBeside(87286,1,w/2+15.5),12,8.5,8,0xcdeac0,'মোড়ের দোকান');
+      [-44,48].forEach(function(ds){
+        [1,-1].forEach(function(sd){
+          var tree=baseBeside(87250+ds,sd,w/2+12+(sd<0?10:0));mergedTree(b,tree.x,tree.z,1.38,false,rng);
+        });
+      });
+      stageSign(group,87202,1,'রাস্তার ভাগ · সাইন দেখে যাও','#14508c','#ffffff',7.8);
+    }
+    if(at(90000)){ /* 033 bus bend: bus bay, chevrons, pond, mosque */
+      baySlab(90000,-1,76,8.5);
+      busAt(b,group,90008,-1,w/2+3.8,1,0xd63a2f,'বাজার · রেলগেট');
+      mergedBusStop(b,group,baseBeside(89968,-1,w/2+8.6));
+      var busSign=baseBeside(90000,-1,w/2+12);
+      partCyl(b,busSign,0.1,3.8,0x37505c,-3.8,1.9,0);
+      partCyl(b,busSign,0.1,3.8,0x37505c,3.8,1.9,0);
+      signAt(group,busSign,9.2,1.3,'বাস বে · বাসস্ট্যান্ড','#0d6e4f','#ffd94d',0,3.7,0);
+      chevronSign(89952,-1,false);chevronSign(90052,1,true);
+      delineators(89940,90060,1);
+      personAt(89982,-1,w/2+6.4,0x2470c9,0x2b2f36,0.94,0xf06400);
+      personAt(90024,-1,w/2+6.6,0xf49ac1,0x7b2d8b,0.92,null);
+      pondAt(90012,1,w/2+18,11);
+      [-36,40].forEach(function(ds){
+        var palm=baseBeside(90000+ds,1,w/2+9.5);mergedTree(b,palm.x,palm.z,1.16,true,rng);
+      });
+      var mosque=baseBeside(90058,1,w/2+34);
+      partChamfer(b,mosque,12,5,9,0xfdf8ec,0,2.5,0);
+      partChamfer(b,mosque,12.6,0.55,9.6,0x0d6e4f,0,5.25,0);
+      partSph(b,mosque,3.6,0x1d9e57,0,7.0,0,1,0.88,1);
+      partCyl(b,mosque,0.09,2.4,0xffc21f,0,10.6,0);
+      partSph(b,mosque,0.32,0xffc21f,0,11.9,0);
+      [-5,5].forEach(function(px){
+        partArch(b,mosque,2.0,3.1,0.16,0x0d6e4f,px,2.4,4.56);
+        partArch(b,mosque,1.7,2.8,0.18,0xbfe9f7,px,2.4,4.59);
+      });
+      signAt(group,mosque,7,1.1,'জামে মসজিদ','#0d6e4f','#ffffff',0,4.2,4.65);
+      colliders.push({x:mosque.x,z:mosque.z,r:6.8});
+      var minaret=baseBeside(90074,1,w/2+31);
+      b.cyl(0.9,15,0xfdf8ec,minaret.x,7.5,minaret.z);
+      b.cyl(1.25,0.55,0x0d6e4f,minaret.x,11.6,minaret.z);
+      b.cone(2.2,3.0,2.2,0x1d9e57,minaret.x,16.4,minaret.z);
+      colliders.push({x:minaret.x,z:minaret.z,r:1.2});
+      mergedTeaStall(b,group,baseBeside(89958,1,w/2+7.6));
+      stageSign(group,89950,-1,'বাসের বাঁক · বাস বে','#b35c00','#ffffff',7.2);
+    }
+    if(at(92750)){ /* 034 motor garage: open front, bus inside, tyres */
+      baySlab(92750,1,64,7.5);
+      var garage=baseBeside(92750,1,w/2+6.5);
+      openGarage(b,bf,bulbs,group,garage);
+      signAt(group,garage,7.4,1.15,'মোটর গ্যারেজ','#14508c','#ffd94d',0,5.35,4.1);
+      signAt(group,garage,6.4,0.8,'মেরামত · হাওয়া · ওয়েল্ডিং','#b3261e','#ffffff',0,0.95,4.14);
+      /* bus nose-out in the left bay, lift bay stays visible */
+      partChamfer(b,garage,2.45,2.15,6.7,0xf4efe2,-2.35,1.72,0.25);
+      partChamfer(b,garage,2.5,0.72,6.75,0x2470c9,-2.35,0.82,0.25);
+      partChamfer(b,garage,2.3,0.42,6.3,0xd63a2f,-2.35,3.0,0.25);
+      partBox(b,garage,2.0,1.05,0.14,0x9fd8ef,-2.35,2.28,3.66);
+      partBox(b,garage,1.9,0.55,0.14,0x2b2f36,-2.35,1.12,3.68);
+      [-0.82,0.82].forEach(function(px){
+        partSph(b,garage,0.19,0xfff3b0,-2.35+px,1.48,3.72);
+        [-2.15,2.35].forEach(function(pz){
+          partCyl(b,garage,0.52,0.36,0x1c1e22,-2.35+px*1.28,0.52,0.25+pz,0,0,Math.PI/2);
+          partCyl(b,garage,0.24,0.4,0xd9dee3,-2.35+px*1.28,0.52,0.25+pz,0,0,Math.PI/2);
+        });
+      });
+      [-5.9,5.9].forEach(function(px){
+        for(var ti=0;ti<4;ti++)partCyl(b,garage,0.54,0.34,ti%2?0x2b2f36:0x1c1e22,px,0.2+ti*0.36,4.85);
+        colliders.push({x:localPt(garage,px,4.85)[0],z:localPt(garage,px,4.85)[1],r:0.75});
+      });
+      personAt(92734,1,w/2+4.6,0x37505c,0x2b2f36,0.96,null);
+      personAt(92768,1,w/2+4.9,0xf06400,0x37505c,0.94,null);
+      crates(92714,1,w/2+5.6,[0xd9dee3,0xffb020,0xd63a2f]);
+      cngAt(b,92796,1,w/2+3.5,1);
+      /* boundary wall + small shop opposite, truck in a layby */
+      var wall2=baseBeside(92750,-1,w/2+6.2);
+      partChamfer(b,wall2,44,2.1,0.45,0xc9b8a3,0,1.05,0);
+      partChamfer(b,wall2,44.3,0.34,0.68,0x8a5a34,0,2.25,0);
+      for(var wp=-20;wp<=20;wp+=8)partChamfer(b,wall2,0.55,2.5,0.6,0xb98a6e,wp,1.25,0.1);
+      colliders.push({x:wall2.x,z:wall2.z,r:5.5});
+      mergedStall(b,group,baseBeside(92718,-1,w/2+9.2),0x2470c9,'যন্ত্রাংশের দোকান');
+      baySlab(92806,-1,40,7);
+      truckAt(b,group,92806,-1,w/2+3.7,-1,0x1d9e57,'sacks');
+      [-42,46].forEach(function(ds){
+        var tree=baseBeside(92750+ds,-1,w/2+12);mergedTree(b,tree.x,tree.z,1.3,false,rng);
+      });
+      stageSign(group,92702,1,'মোটর গ্যারেজ','#14508c','#ffd94d',6.6);
+    }
+    if(at(95500)){ /* 035 signal junction (heads + police are dynamic) */
+      sideLane(95500,1);sideLane(95500,-1);
+      zebraCrossing(bf,95500);stopLine(95482);stopLine(95518);
+      [[95472,1],[95528,1],[95472,-1],[95528,-1]].forEach(function(corner){
+        var barrier=baseBeside(corner[0],corner[1],w/2+2.1);
+        for(var segI=0;segI<4;segI++)
+          partChamfer(b,barrier,3.1,0.78,0.72,segI%2?0x2b2f36:0xffb020,-4.8+segI*3.2,0.4,0);
+        colliders.push({x:barrier.x,z:barrier.z,r:2.6});
+      });
+      buildingBlock(b,group,baseBeside(95466,1,w/2+15.5),13,11,9,0xf2c9d8,'মোড়ের মার্কেট');
+      var tower=baseBeside(95458,1,w/2+11);
+      partCyl(b,tower,3.1,11.5,0xfffaf0,0,5.75,0);
+      partCyl(b,tower,3.35,0.55,0xd63a2f,0,11.75,0);
+      for(var wy=2.4;wy<10.5;wy+=2.5)partBox(b,tower,2.4,1.25,0.16,0x2e6f96,0,wy,3.05);
+      signAt(group,tower,5.2,1.0,'ব্যাংক','#b3261e','#ffffff',0,8.9,3.12);
+      colliders.push({x:tower.x,z:tower.z,r:3.5});
+      buildingBlock(b,group,baseBeside(95536,-1,w/2+15.5),13,9.5,9,0xd6ecf7,'শহরের দোকান');
+      mergedStall(b,group,baseBeside(95468,-1,w/2+7.6),0xf06400,'ফলের দোকান');
+      mergedTeaStall(b,group,baseBeside(95534,1,w/2+7.6));
+      baySlab(95544,1,42,7);cngAt(b,95544,1,w/2+3.5,1);
+      baySlab(95456,-1,46,7.5);busAt(b,group,95456,-1,w/2+3.8,-1,0xf06400,'শহর · বাজার');
+      personAt(95484,1,w/2+4.8,0xffffff,0x37505c,0.95,0xd63a2f);
+      personAt(95518,-1,w/2+4.8,0x1d9e57,0x2b2f36,0.93,null);
+      [-46,48].forEach(function(ds){
+        [1,-1].forEach(function(sd){
+          var tree=baseBeside(95500+ds,sd,w/2+11.5);mergedTree(b,tree.x,tree.z,1.28,false,rng);
+        });
+      });
+      stageSign(group,95448,1,'ট্রাফিক সিগন্যাল · লাল বাতিতে থামো','#b3261e','#ffffff',8.4);
+    }
+    if(at(98250)){ /* 036 rail gate: tracks, hut, crossbucks, fences */
+      var gate=roadBase(98250);
+      partBox(bf,gate,124,0.09,7.4,0x8a7a68,0,0.045,0);       /* ballast */
+      partBox(bf,gate,w+3,0.1,5.9,0x454a51,0,0.07,0);          /* crossing deck */
+      for(var lx=-58;lx<=58;lx+=1.7)
+        partBox(bf,gate,0.9,0.09,2.9,0x6b4423,lx,0.1,0);       /* sleepers */
+      [-0.85,0.85].forEach(function(dz){
+        partBox(b,gate,124,0.16,0.18,0xb9c0c6,0,0.19,dz);      /* rails */
+        partBox(b,gate,124,0.07,0.3,0x6f7f8c,0,0.11,dz);
+      });
+      stopLine(98236);stopLine(98264);
+      [[98232,1,false],[98268,-1,true]].forEach(function(cb){
+        var base=approachBase(cb[0],cb[1],w/2+2.7,cb[2]);
+        partCyl(b,base,0.09,4.3,0xd9dee3,0,2.15,0);
+        partBox(b,base,2.5,0.42,0.1,0xffffff,0,4.15,0,0,0.68);
+        partBox(b,base,2.5,0.42,0.1,0xffffff,0,4.15,0,0,-0.68);
+        partBox(b,base,2.5,0.16,0.12,0xd63a2f,0,4.15,0.03,0,0.68);
+        partBox(b,base,2.5,0.16,0.12,0xd63a2f,0,4.15,0.03,0,-0.68);
+        signAt(group,base,3.4,0.95,'রেলগেট','#b3261e','#ffffff',0,3.05,0.08);
+        colliders.push({x:base.x,z:base.z,r:0.4});
+      });
+      var hut=baseBeside(98224,1,w/2+8.2);
+      partBox(bf,hut,10,0.08,8,0xd9c49a,0,0.04,0.6);
+      partChamfer(b,hut,5.6,3.1,4.6,0xfff3d8,0,1.55,0);
+      partChamfer(b,hut,6.0,0.5,5.0,0xb3261e,0,0.28,0);
+      partHip(b,hut,6.7,1.5,5.7,0xb34a32,0,3.15,0);
+      partArch(b,hut,1.5,2.4,0.16,0x6b4423,-1.2,1.35,2.36);
+      partArch(b,hut,1.7,1.5,0.16,0xbfe9f7,1.35,1.95,2.36);
+      partBox(b,hut,0.1,1.4,0.18,0xfffaf0,1.35,1.9,2.39);
+      signAt(group,hut,4.6,0.95,'রেলগেট ঘর','#b3261e','#ffffff',0,3.05,2.42);
+      colliders.push({x:hut.x,z:hut.z,r:3.4});
+      personAt(98234,1,w/2+4.6,0xffb020,0x37505c,0.97,null);
+      [-4.6,4.6].forEach(function(dz){
+        [-1,1].forEach(function(sd){
+          var fence=roadBase(98250);
+          partBox(b,fence,36,0.13,0.13,0xd9dee3,sd*(w/2+21),1.0,dz);
+          partBox(b,fence,36,0.13,0.13,0xd63a2f,sd*(w/2+21),0.58,dz);
+          for(var fx=0;fx<=6;fx++){
+            var fp=localPt(fence,sd*(w/2+4+fx*5.6),dz);
+            b.cyl(0.08,1.25,fx%2?0xd63a2f:0xffffff,fp[0],0.62,fp[1]);
+          }
+        });
+      });
+      mergedTeaStall(b,group,baseBeside(98286,-1,w/2+8));
+      [-44,46].forEach(function(ds){
+        [1,-1].forEach(function(sd){
+          var tree=baseBeside(98250+ds,sd,w/2+12);mergedTree(b,tree.x,tree.z,1.34,sd<0,rng);
+        });
+      });
+      stageSign(group,98198,1,'রেলগেট · থামো, দেখো, যাও','#b3261e','#ffffff',8.0);
+      stageSign(group,98302,-1,'রেলক্রসিং ও বাইপাস →','#14508c','#ffffff',7.4);
+    }
+  }
   function buildStageScenery(b,bf,bulbs,group,s0,s1){
     var mid=(s0+s1)/2,st=stageAt(mid),type=st.type;
     var wMid=mainRoadWidth(null,mid);
@@ -11161,7 +11613,7 @@ window.__npcExtra=[];
     /* landmark name signs inside the stage */
     [[6250,2,-1],[18750,6,1]].forEach(function(pt){
       var ps=st.s0+pt[0];
-      if(ps>=s0&&ps<s1&&st.index>0&&st.index!==1)stageSign(group,ps,pt[2],st.landmarks[pt[1]],'#14508c','#ffffff',6.4);
+      if(ps>=s0&&ps<s1&&st.index>0&&st.index!==1&&st.index!==3)stageSign(group,ps,pt[2],st.landmarks[pt[1]],'#14508c','#ffffff',6.4);
     });
     var centerIn=st.center>=s0&&st.center<s1;
     var sideA=(Math.floor(s0/250)%2)?1:-1;
@@ -11200,9 +11652,15 @@ window.__npcExtra=[];
       });
     }else if(type==='market'||type==='bazaarExit'||type==='historic'){
       if(st.index===2)stage03Landmarks(b,bf,bulbs,group,s0,s1);
+      if(st.index===3)stage04Landmarks(b,bf,bulbs,group,s0,s1);
       [42,132,222].forEach(function(ds,i){
         var ss=s0+ds;if(ss>=s1)return;
         if(st.index===2&&nearStage03Point(ss,105))return; /* landmark spacing stays clear */
+        if(st.index===3){
+          /* দোকানের সারি কম: one sparse cluster every 500 m, and
+             none after frame 030 — bus bay/garage take over */
+          if(nearStage04Point(ss,115)||ss>=83500||i!==1||Math.floor(ss/250)%2===1)return;
+        }
         var sd=i%2?1:-1;
         mergedStall(b,group,baseBeside(ss,sd,wMid/2+5.6),canopyCols[(st.index+i)%canopyCols.length],
           i===1?(type==='historic'?'মসলার দোকান':type==='market'?'কাঁচাবাজার':'মুদি দোকান'):null);
@@ -11210,7 +11668,7 @@ window.__npcExtra=[];
           type==='historic'?[0xc9a06b,0xb98a6e,0xd6b48a][i%3]:wallCols[(st.index+i)%wallCols.length],
           i===0?(type==='historic'?'পুরান ঢাকা':type==='market'?'রিকশাস্ট্যান্ড':'বাজার মোড়'):null);
       });
-      if(centerIn){
+      if(centerIn&&st.index!==3){ /* Stage 04 centre is the frame 032 fork */
         zebraCrossing(bf,st.center);
         [-58,58].forEach(function(ds,i){
           mergedStall(b,group,baseBeside(st.center+ds,i?1:-1,wMid/2+5.6),canopyCols[(st.index+i+1)%canopyCols.length],
@@ -11601,6 +12059,7 @@ window.__npcExtra=[];
         if(tsv>=s1||nearSettlement(tsv,50)||nearCanal(tsv,28))return;
         if(chunkType==='riverBridge'||chunkType==='toll')return;
         if(chunkType==='market'&&nearStage03Point(tsv,78))return;
+        if(chunkType==='bazaarExit'&&nearStage04Point(tsv,78))return;
         if(urbanChunk&&((ts/34)|0)%2===0&&side<0)return;
         if(chunkType==='farm'){
           if(nearStage02Point(tsv,88))return;
@@ -11660,6 +12119,7 @@ window.__npcExtra=[];
     /* lamps on the bends */
     for(var ls=s0+60;ls<s1;ls+=170){
       if(chunkType==='farm')continue;
+      if(chunkType==='bazaarExit'&&nearStage04Point(ls,72))continue;
       if(nearSettlement(ls,44))continue;
       var lside=((ls/170)|0)%2?1:-1;
       var lb2=baseBeside(ls,lside,12.4);
@@ -11701,14 +12161,16 @@ window.__npcExtra=[];
     buildStageScenery(b,bf,bulbs,group,s0,s1);
     /* settlements, canal bridges, milestones inside this chunk */
     SETTLEMENTS.forEach(function(st,idx){
-      if(st.s>=s0&&st.s<s1)buildSettlement(b,bf,bulbs,group,st,idx);
+      /* Stage 04 bus bay / motor garage landmarks replace the
+         generic settlement dressing at their service hubs */
+      if(st.s>=s0&&st.s<s1&&!nearStage04Point(st.s,120))buildSettlement(b,bf,bulbs,group,st,idx);
     });
     CANAL_BRIDGES.forEach(function(cs){
       if(cs>=s0&&cs<s1)buildCanalBridge(b,bf,group,cs);
     });
     Object.keys(milestoneText).forEach(function(ms){
       var msv=+ms;
-      if(msv<s0-60||msv>=s1)return;
+      if(msv<s0-60||msv>=s1||nearStage04Point(msv,80))return;
       var mb2=baseBeside(msv,-1,12.6);
       b.cyl(0.09,2.2,0x8a5a34,mb2.x,1.1,mb2.z);
       var rpM=routePointAt(ROUTE_MAIN,msv);
@@ -12859,7 +13321,7 @@ function signalPhaseAt(junction,t){
   if(c<17)return 'red';
   return 'redyellow';
 }
-var signalHudTimer=0,redLightCooldown=0,prevPlayerX=-4,policeTalkTimer=6,policeLineIdx=0;
+var signalHudTimer=0,redLightCooldown=0,prevPlayerX=-4,prevPlayerRouteS=232,policeTalkTimer=6,policeLineIdx=0;
 function updateSignals(dt){
   var junctions=window.__signalJunctions||[],heads=window.__signalHeads||[];
   /* lamp colours: east-west heads follow the cycle, cross heads opposite */
@@ -12917,8 +13379,10 @@ function updateSignals(dt){
     var pp2=mode==='drive'&&currentVehicle?currentVehicle.g.position:playerPos;
     var near=null,nearD=999;
     junctions.forEach(function(j){
-      var d=Math.abs(pp2.x-j.x);
-      if(d<nearD&&Math.abs(pp2.z)<17){nearD=d;near=j;}
+      var longRoad=j.s>1000;
+      var d=longRoad?Math.abs(playerRouteS-j.s):Math.abs(pp2.x-j.x);
+      var lateralOk=longRoad?playerRouteDist<18:Math.abs(pp2.z)<17;
+      if(d<nearD&&lateralOk){nearD=d;near=j;}
     });
     var hud=$('signalHud');
     if(near&&nearD<38){
@@ -12936,8 +13400,14 @@ function updateSignals(dt){
     for(var i=0;i<junctions.length;i++){
       var j=junctions[i],ph2=signalPhaseAt(j,elapsed);
       if(ph2!=='red')continue;
-      var crossedEast=prevPlayerX<j.x-8&&pp3.x>=j.x-8&&Math.abs(pp3.z)<9;
-      var crossedWest=prevPlayerX>j.x+8&&pp3.x<=j.x+8&&Math.abs(pp3.z)<9;
+      var crossedEast,crossedWest;
+      if(j.s>1000){
+        crossedEast=prevPlayerRouteS<j.s-17.5&&playerRouteS>=j.s-17.5&&playerRouteDist<11;
+        crossedWest=prevPlayerRouteS>j.s+17.5&&playerRouteS<=j.s+17.5&&playerRouteDist<11;
+      }else{
+        crossedEast=prevPlayerX<j.x-8&&pp3.x>=j.x-8&&Math.abs(pp3.z)<9;
+        crossedWest=prevPlayerX>j.x+8&&pp3.x<=j.x+8&&Math.abs(pp3.z)<9;
+      }
       if(crossedEast||crossedWest){
         redLightCooldown=14;sWhistle();
         say('ট্রাফিক পুলিশ: “এই যে! লাল বাতি ভাঙলে কেন? এবার ছেড়ে দিলাম, পরের বার থামবে কিন্তু!”',4600);
@@ -12945,7 +13415,7 @@ function updateSignals(dt){
       }
     }
   }
-  prevPlayerX=pp3.x;
+  prevPlayerX=pp3.x;prevPlayerRouteS=playerRouteS;
 }
 /* ---- traffic police on the podium ---- */
 (function makePolice(){
@@ -12968,6 +13438,265 @@ function updateSignals(dt){
   animatePerson(person,0,0,false,false);
   window.__police={person:person,group:g};
 })();
+
+/* ---- Stage 04 frame 035: working signal heads + traffic police ---- */
+var stage04Police=null,stage04PoliceTimer=5,stage04PoliceLine=0;
+(function makeStage04Signal(){
+  var junctionS=95500,rp=routePointAt(ROUTE_MAIN,junctionS);
+  var junction={x:rp.x,z:rp.z,s:junctionS,phase:3,label:'ট্রাফিক সিগন্যাল মোড়'};
+  (window.__signalJunctions=window.__signalJunctions||[]).push(junction);
+  function headAt(s,side,westbound,axis){
+    var bb=besideRoute(ROUTE_MAIN,s,side,12.35);
+    var g=new THREE.Group();g.position.set(bb.x,0,bb.z);
+    g.rotation.y=bb.heading+(westbound?0:Math.PI);scene.add(g);
+    cyl(0.3,0.38,0.55,0x2b3038,0,0.28,0,g,10);
+    cyl(0.1,0.13,5.45,0x2b3038,0,2.72,0,g,10);
+    var arm=box(2.7,0.14,0.14,0x2b3038,1.15,5.38,0,g);arm.castShadow=true;
+    var head=box(0.66,1.66,0.52,0x2b3038,2.42,4.38,0,g);head.castShadow=true;
+    box(0.74,0.16,0.58,0xffb020,2.42,5.28,0,g);
+    var lamps={};
+    [['red',0xff2a1e,4.92],['yellow',0xffb020,4.38],['green',0x2fbd6e,3.84]].forEach(function(L){
+      var m=new THREE.MeshStandardMaterial({color:L[1],roughness:0.4,
+        emissive:L[1],emissiveIntensity:0.12});
+      var disc=sph(0.2,m,2.42,L[2],0.29,g);disc.scale.z=0.45;
+      var visor=box(0.52,0.08,0.44,0x2b3038,2.42,L[2]+0.25,0.34,g);
+      visor.rotation.x=0.35;
+      lamps[L[0]]=m;
+    });
+    colliders.push({x:bb.x,z:bb.z,r:0.42});
+    (window.__signalHeads=window.__signalHeads||[]).push({axis:axis,lamps:lamps,phase:3});
+    return g;
+  }
+  headAt(junctionS+19,1,false,'ew');   /* faces eastbound traffic */
+  headAt(junctionS-19,-1,true,'ew');   /* faces westbound traffic */
+  headAt(junctionS-19,1,true,'ns');    /* cross-street heads */
+  headAt(junctionS+19,-1,false,'ns');
+  /* police on a roadside podium, clear of every lane */
+  var pb=besideRoute(ROUTE_MAIN,junctionS,1,13.4);
+  var podium=cyl(1.25,1.45,0.5,0xf4efe2,pb.x,0.25,pb.z,scene,18);
+  podium.castShadow=true;
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.5,1.95,22),mat(0xffb020,0.85));
+  ring.rotation.x=-Math.PI/2;ring.position.set(pb.x,0.075,pb.z);scene.add(ring);
+  var person=makePerson(0xf5f5f5,0x1c2f4a,0xc97e4e,0xffffff,{style:'cap',hair:0x1c1c22,scale:0.98});
+  person.g.position.set(pb.x,0.5,pb.z);
+  person.g.rotation.y=Math.atan2(-rp.lx,-rp.lz);
+  scene.add(person.g);
+  var vestM=new THREE.MeshStandardMaterial({color:0xc6e83a,roughness:0.6,emissive:0x5a6e00,emissiveIntensity:0.35});
+  archPanel(0.56,0.68,0.09,vestM,person.hips,0,0.43,0.26);
+  var vestBack=archPanel(0.56,0.68,0.09,vestM,person.hips,0,0.43,-0.26);
+  vestBack.rotation.y=Math.PI;
+  var baton=cyl(0.035,0.035,0.55,0xffffff,0,-0.55,0.12,person.foreL,8);
+  baton.rotation.x=0.5;
+  animatePerson(person,0,0,false,false);
+  colliders.push({x:pb.x,z:pb.z,r:1.15});
+  stage04Police={person:person,group:person.g,podium:podium,ring:ring,
+    x:pb.x,z:pb.z,junction:junction};
+})();
+function updateStage04Police(dt,pp){
+  if(!stage04Police)return;
+  var d=Math.hypot(pp.x-stage04Police.x,pp.z-stage04Police.z);
+  var near=d<280;
+  stage04Police.group.visible=near;
+  stage04Police.podium.visible=near;stage04Police.ring.visible=near;
+  if(!near)return;
+  var phase=signalPhaseAt(stage04Police.junction,elapsed);
+  var p=stage04Police.person,targetR,targetL;
+  if(phase==='green'){targetR={x:-1.35,z:0.9+Math.sin(elapsed*5)*0.35};targetL={x:0.15,z:0.25};}
+  else if(phase==='yellow'||phase==='redyellow'){targetR={x:-0.9,z:0.8};targetL={x:-0.9,z:-0.8};}
+  else{targetR={x:-2.9,z:0.15};targetL={x:-1.45,z:-1.25};}
+  var k=1-Math.pow(0.002,dt);
+  p.armR.rotation.x=lerp(p.armR.rotation.x,targetR.x,k);
+  p.armR.rotation.z=lerp(p.armR.rotation.z,targetR.z,k);
+  p.armL.rotation.x=lerp(p.armL.rotation.x,targetL.x,k);
+  p.armL.rotation.z=lerp(p.armL.rotation.z,targetL.z,k);
+  if(p.foreR)p.foreR.rotation.x=lerp(p.foreR.rotation.x,phase==='green'?-0.5:-0.08,k);
+  p.hips.position.y=0.98+Math.abs(Math.sin(elapsed*2.2))*0.02;
+  p.head.rotation.y=Math.sin(elapsed*0.7)*0.45;
+  if(state==='play'&&d<30){
+    stage04Police.group.rotation.y=angLerp(stage04Police.group.rotation.y,
+      Math.atan2(pp.x-stage04Police.x,pp.z-stage04Police.z),1-Math.pow(0.01,dt));
+    stage04PoliceTimer-=dt;
+    if(d<16&&stage04PoliceTimer<=0&&!panelOpen){
+      stage04PoliceTimer=17;
+      var lines=phase==='red'||phase==='redyellow'
+        ?['ট্রাফিক পুলিশ: “লাল বাতি! থামো, সবুজ হলে রেলগেটের দিকে যাবে।”','ট্রাফিক পুলিশ: “ধৈর্য ধরো, একটু পরেই সবুজ হবে!”']
+        :phase==='green'
+        ?['ট্রাফিক পুলিশ: “সবুজ বাতি — যাও যাও, সামনে রেলগেট!”','ট্রাফিক পুলিশ: “ভালো চালাচ্ছো! লেন মেনে চলো।”']
+        :['ট্রাফিক পুলিশ: “হলুদ বাতি — আস্তে করো, থামার প্রস্তুতি নাও!”'];
+      say(lines[stage04PoliceLine++%lines.length],3400);
+    }
+  }
+}
+
+/* ---- Stage 04 frame 036: rail gate with train + stop barriers ----
+   The gate cycles only when the player approaches: warning lights
+   and bell, barriers lower, the train crosses, barriers rise and
+   the road opens again — the player is never trapped, and AI
+   traffic stops at the same stop lines. */
+var railGate=null;
+(function makeRailGate(){
+  var gateS=98250,rp=routePointAt(ROUTE_MAIN,gateS);
+  var g=new THREE.Group();g.position.set(rp.x,0,rp.z);g.rotation.y=rp.heading;
+  scene.add(g);
+  var arms=[],lampMats=[];
+  [[11,-11,-1],[-11,11,1]].forEach(function(cfg){
+    var px=cfg[0],pz=cfg[1],dir=cfg[2];
+    var housing=box(1.15,1.5,1.0,0xd63a2f,px,0.75,pz,g);housing.castShadow=true;
+    box(1.3,0.28,1.15,0xffffff,px,1.62,pz,g);
+    cyl(0.16,0.2,2.6,0x37505c,px,2.4,pz,g,10);
+    box(0.9,0.62,0.24,0x2b3038,px,3.55,pz,g);
+    [-0.24,0.24].forEach(function(dx,i){
+      var m=new THREE.MeshStandardMaterial({color:0xff2a1e,roughness:0.4,
+        emissive:0xff2a1e,emissiveIntensity:0.05});
+      var lamp=sph(0.17,m,px+dx,3.55,pz+(pz<0?-0.17:0.17),g);
+      lamp.scale.z=0.55;lampMats.push({m:m,side:i});
+    });
+    var pivot=new THREE.Group();pivot.position.set(px,1.12,pz);g.add(pivot);
+    for(var seg=0;seg<10;seg++){
+      var armSeg=box(2.08,0.24,0.13,seg%2?0xffffff:0xd63a2f,
+        dir*(1.05+seg*2.1),0,0,pivot);
+      armSeg.castShadow=true;
+    }
+    sph(0.2,0xff2a1e,dir*20.6,0,0,pivot);
+    box(1.1,0.7,0.5,0x37505c,-dir*0.85,-0.25,0,pivot); /* counterweight */
+    arms.push({pivot:pivot,dir:dir});
+    var wp={x:rp.x+rp.lx*px+rp.tx*pz,z:rp.z+rp.lz*px+rp.tz*pz};
+    colliders.push({x:wp.x,z:wp.z,r:0.85});
+  });
+  /* train: locomotive + four coaches, travels across the road */
+  var train=new THREE.Group();train.position.set(-130,0,0);g.add(train);
+  function bogies(parent,cx){
+    [-0.95,0.95].forEach(function(dz){
+      box(3.4,0.5,0.35,0x2b3038,cx,0.48,dz,parent);
+      [-1.25,1.25].forEach(function(dx){
+        var wheel=cyl(0.42,0.42,0.22,0x1c1e22,cx+dx,0.42,dz,parent,12);
+        wheel.rotation.x=Math.PI/2;
+      });
+    });
+  }
+  var loco=new THREE.Group();loco.position.x=34;train.add(loco);
+  var locoBody=box(14,2.5,2.9,0x1d6e4f,0,2.05,0,loco);locoBody.castShadow=true;
+  box(14.2,0.65,2.95,0xd63a2f,0,1.05,0,loco);
+  box(4.2,1.5,2.7,0x14532d,3.4,3.85,0,loco);
+  box(3.6,0.95,0.14,0xbfe9f7,3.4,4.0,1.4,loco);
+  box(3.6,0.95,0.14,0xbfe9f7,3.4,4.0,-1.4,loco);
+  box(0.16,1.5,2.2,0xbfe9f7,7.05,2.75,0,loco);
+  box(13.4,0.4,2.5,0x37505c,-0.4,3.5,0,loco);
+  cyl(0.34,0.42,0.9,0x2b3038,5.6,3.95,0,loco,10);
+  var headMat=new THREE.MeshStandardMaterial({color:0xfff3b0,emissive:0xffdf7a,emissiveIntensity:2.4});
+  sph(0.3,headMat,7.2,2.15,0,loco);
+  [-0.95,0.95].forEach(function(dz){sph(0.18,0xff2a1e,7.15,1.25,dz,loco);});
+  bogies(loco,-4.4);bogies(loco,4.4);
+  var locoSign=signBoard(6.4,1.0,'বাংলাদেশ রেলওয়ে','#14532d','#ffd94d');
+  locoSign.position.set(-1.5,2.45,1.52);loco.add(locoSign);
+  for(var ci=0;ci<4;ci++){
+    var coach=new THREE.Group();coach.position.x=17-ci*17;train.add(coach);
+    var body=box(15.6,2.55,2.9,ci%2?0x1d9e57:0x178a4c,0,2.1,0,coach);body.castShadow=true;
+    box(15.7,0.6,2.95,0xf4efe2,0,3.15,0,coach);
+    box(15.7,0.5,2.95,0xd63a2f,0,1.0,0,coach);
+    box(15.2,0.38,2.55,0x8a99a5,0,3.62,0,coach);
+    for(var wx=-6.3;wx<=6.3;wx+=1.8){
+      box(1.25,0.95,0.12,0xbfe9f7,wx,2.55,1.48,coach);
+      box(1.25,0.95,0.12,0xbfe9f7,wx,2.55,-1.48,coach);
+    }
+    [-7.1,7.1].forEach(function(dx){
+      box(0.95,2.1,0.14,0x14532d,dx,1.95,1.48,coach);
+      box(0.95,2.1,0.14,0x14532d,dx,1.95,-1.48,coach);
+    });
+    bogies(coach,-5.2);bogies(coach,5.2);
+  }
+  train.visible=false;
+  railGate={s:gateS,group:g,arms:arms,lampMats:lampMats,train:train,
+    state:'open',t:0,closed:0,cooldown:0,trainX:-130,prevS:0,bellT:0,msgCd:0};
+  window.__railGate=railGate;
+})();
+function triggerRailGate(force){
+  if(!railGate||railGate.state!=='open')return false;
+  if(!force&&railGate.cooldown>0)return false;
+  var near=nearestOnRoute(ROUTE_MAIN,
+    (mode==='drive'&&currentVehicle?currentVehicle.g.position:playerPos).x,
+    (mode==='drive'&&currentVehicle?currentVehicle.g.position:playerPos).z);
+  if(Math.abs(near.s-railGate.s)<24)return false; /* never trap the player on the tracks */
+  railGate.state='warning';railGate.t=0;railGate.bellT=0;
+  railGate.trainX=-130;railGate.train.position.x=-130;railGate.train.visible=true;
+  if(Math.abs(playerRouteS-railGate.s)<230)
+    say('রেলগেট বন্ধ হচ্ছে — ট্রেন আসছে, থামো!',3600);
+  return true;
+}
+window.__triggerRailGate=triggerRailGate;
+function railGateBell(){
+  tone(1568,1568,0.16,'sine',0.028);tone(1175,1175,0.16,'sine',0.024,0.19);
+}
+function updateRailGate(dt,pp){
+  if(!railGate)return;
+  var distS=Math.abs(playerRouteS-railGate.s);
+  railGate.group.visible=distS<460||Math.hypot(pp.x-railGate.group.position.x,pp.z-railGate.group.position.z)<460;
+  railGate.msgCd-=dt;
+  if(railGate.state==='open'){
+    railGate.cooldown-=dt;
+    railGate.closed=Math.max(0,railGate.closed-dt*0.7);
+    if(state==='play'&&railGate.cooldown<=0&&distS>24&&distS<175&&playerRouteDist<18)
+      triggerRailGate(false);
+  }else if(railGate.state==='warning'){
+    railGate.t+=dt;railGate.bellT-=dt;
+    if(railGate.bellT<=0){railGate.bellT=0.62;if(distS<230)railGateBell();}
+    if(railGate.t>=1.1){railGate.state='lowering';railGate.t=0;}
+  }else if(railGate.state==='lowering'){
+    railGate.t+=dt;railGate.bellT-=dt;
+    if(railGate.bellT<=0){railGate.bellT=0.62;if(distS<230)railGateBell();}
+    var lk=clamp(railGate.t/2.4,0,1);railGate.closed=lk*lk*(3-2*lk);
+    if(lk>=1){railGate.state='closed';railGate.t=0;}
+  }else if(railGate.state==='closed'){
+    railGate.closed=1;
+    railGate.trainX+=34*dt;railGate.train.position.x=railGate.trainX;
+    if(railGate.trainX>112){railGate.state='raising';railGate.t=0;}
+  }else if(railGate.state==='raising'){
+    railGate.t+=dt;
+    railGate.trainX+=34*dt;railGate.train.position.x=railGate.trainX;
+    var rk=clamp(railGate.t/2.2,0,1);railGate.closed=1-rk*rk*(3-2*rk);
+    if(rk>=1){
+      railGate.state='open';railGate.closed=0;railGate.cooldown=28;
+      railGate.train.visible=false;
+      if(distS<230)say('রেলগেট খুলেছে — এখন সাবধানে পার হও!',3200);
+    }
+  }
+  railGate.arms.forEach(function(arm){
+    arm.pivot.rotation.z=arm.dir*(1-railGate.closed)*1.32;
+  });
+  var flashing=railGate.state==='warning'||railGate.state==='lowering'||railGate.state==='closed';
+  railGate.lampMats.forEach(function(lamp){
+    var on=flashing&&((Math.floor(elapsed*2.4)+lamp.side)%2===0);
+    lamp.m.emissiveIntensity=on?3.2:0.05;
+    lamp.m.color.setHex(on?0xff2a1e:0x5a1610);
+  });
+  /* physical stop: a lowered barrier holds the player at the line */
+  if(distS<90&&state==='play'){
+    var near=nearestOnRoute(ROUTE_MAIN,pp.x,pp.z);
+    if(railGate.closed>0.3&&Math.abs(near.s-railGate.prevS)<40){
+      var stopEast=railGate.s-12.5,stopWest=railGate.s+12.5,clampS=null;
+      if(railGate.prevS<stopEast&&near.s>=stopEast&&near.s<railGate.s+40)clampS=stopEast;
+      else if(railGate.prevS>stopWest&&near.s<=stopWest&&near.s>railGate.s-40)clampS=stopWest;
+      if(clampS!==null){
+        var rp=routePointAt(ROUTE_MAIN,clampS);
+        var lateral=(pp.x-rp.x)*rp.lx+(pp.z-rp.z)*rp.lz;
+        pp.x=rp.x+rp.lx*lateral;pp.z=rp.z+rp.lz*lateral;
+        if(mode==='drive'&&currentVehicle){
+          if((clampS<railGate.s&&currentVehicle.speed>0)||
+             (clampS>railGate.s&&currentVehicle.speed<0))currentVehicle.speed=0;
+          placeSeated(player,currentVehicle,'driver',elapsed);
+        }else{playerPos.copy(pp);player.g.position.copy(pp);}
+        near.s=clampS;
+        if(railGate.msgCd<=0){
+          railGate.msgCd=5;sBoing();
+          say('রেলগেট বন্ধ — ট্রেন যাচ্ছে, এখানেই থামো!',3000);
+        }
+      }
+    }
+    railGate.prevS=near.s;
+  }else{
+    railGate.prevS=playerRouteS;
+  }
+}
 
 /* ---- race finish: rope/tape across the road + flag officials ----
    The tape is visual only (no collider): any vehicle touches/crosses
@@ -13450,6 +14179,12 @@ function updateTraffic(dt){
         if(d>0&&d<27)target=Math.min(target,clamp((d-2.2)*0.55,0,t.cruise));
         else if(d<=0&&d>-2.5&&ph==='red')target=0;
       });
+      /* stop at the Stage 04 rail gate while the barrier is down */
+      if(window.__railGate&&window.__railGate.closed>0.3){
+        var gd=t.dir*((window.__railGate.s-t.dir*15)-t.s);
+        if(gd>0&&gd<30)target=Math.min(target,clamp((gd-2.5)*0.55,0,t.cruise));
+        else if(gd<=0&&gd>-3)target=0;
+      }
     }
     /* stop / slow if the player blocks the lane */
     t.hornCd-=dt;
@@ -15089,6 +15824,8 @@ function updateWorld(dt){
   skyDome.position.set(ppw.x,0,ppw.z);
   if(window.__sunBall)window.__sunBall.position.set(ppw.x+150,72,ppw.z-160);
   updateSignals(dt);
+  updateStage04Police(dt,ppw);
+  updateRailGate(dt,ppw);
   updateFinishLine(dt,ppw);
   if(player.g.userData.gamchhaTail)
     player.g.userData.gamchhaTail.rotation.x=
@@ -16865,7 +17602,12 @@ window.__gameDebug={
     speed:t.speed,x:t.g.position.x,z:t.g.position.z,hidden:t.hidden,
     route:t.route===ROUTE_MAIN?'main':'loop'};});},
   signals:function(){return (window.__signalJunctions||[]).map(function(j){
-    return {x:j.x,label:j.label,phase:signalPhaseAt(j,elapsed)};});},
+    return {x:j.x,z:j.z,s:j.s,label:j.label,phase:signalPhaseAt(j,elapsed)};});},
+  stage04Points:window.__stage04Points,
+  railGate:function(){return window.__railGate?{s:window.__railGate.s,
+    state:window.__railGate.state,closed:window.__railGate.closed,
+    cooldown:window.__railGate.cooldown,trainX:window.__railGate.trainX}:null;},
+  triggerRailGate:function(){return window.__triggerRailGate?window.__triggerRailGate(true):false;},
   teleport:function(x,z,heading){
     if(mode==='drive'&&currentVehicle){
       currentVehicle.g.position.set(x,0,z);
